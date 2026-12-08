@@ -1,0 +1,216 @@
+iata,country,city
+MAD,ES,Madrid
+BCN,ES,Barcelona
+AGP,ES,Málaga
+ALC,ES,Alicante
+VLC,ES,Valencia
+SVQ,ES,Sevilla
+BIO,ES,Bilbao
+PMI,ES,Palma de Mallorca
+LPA,ES,Gran Canaria
+TFS,ES,Tenerife Dél
+TFN,ES,Tenerife Észak
+ACE,ES,Lanzarote
+FUE,ES,Fuerteventura
+IBZ,ES,Ibiza
+MAH,ES,Menorca
+SCQ,ES,Santiago de Compostela
+LIS,PT,Lisszabon
+OPO,PT,Porto
+FAO,PT,Faro
+FNC,PT,Madeira
+PDL,PT,Azori-szigetek
+LHR,GB,London Heathrow
+LGW,GB,London Gatwick
+STN,GB,London Stansted
+LTN,GB,London Luton
+MAN,GB,Manchester
+BHX,GB,Birmingham
+EDI,GB,Edinburgh
+GLA,GB,Glasgow
+BRS,GB,Bristol
+DUB,IE,Dublin
+CDG,FR,Párizs CDG
+ORY,FR,Párizs Orly
+NCE,FR,Nizza
+LYS,FR,Lyon
+MRS,FR,Marseille
+TLS,FR,Toulouse
+BOD,FR,Bordeaux
+NTE,FR,Nantes
+AMS,NL,Amszterdam
+EIN,NL,Eindhoven
+BRU,BE,Brüsszel
+CRL,BE,Brüsszel Charleroi
+LUX,LU,Luxembourg
+FRA,DE,Frankfurt
+MUC,DE,München
+BER,DE,Berlin
+DUS,DE,Düsseldorf
+HAM,DE,Hamburg
+CGN,DE,Köln
+STR,DE,Stuttgart
+ZRH,CH,Zürich
+GVA,CH,Genf
+BSL,CH,Bázel
+VIE,AT,Bécs
+FCO,IT,Róma
+CIA,IT,Róma Ciampino
+MXP,IT,Milánó Malpensa
+BGY,IT,Bergamo
+VCE,IT,Velence
+NAP,IT,Nápoly
+BLQ,IT,Bologna
+PSA,IT,Pisa
+FLR,IT,Firenze
+TRN,IT,Torinó
+CTA,IT,Catania
+PMO,IT,Palermo
+BRI,IT,Bari
+CAG,IT,Cagliari
+MLA,MT,Málta
+ATH,GR,Athén
+SKG,GR,Szaloniki
+HER,GR,Kréta (Heraklion)
+JTR,GR,Santorini
+JMK,GR,Mükonosz
+RHO,GR,Rodosz
+CFU,GR,Korfu
+BUD,HU,Budapest
+PRG,CZ,Prága
+WAW,PL,Varsó
+KRK,PL,Krakkó
+GDN,PL,Gdańsk
+WRO,PL,Wrocław
+KTW,PL,Katowice
+OTP,RO,Bukarest
+CLJ,RO,Kolozsvár
+SOF,BG,Szófia
+VAR,BG,Várna
+BEG,RS,Belgrád
+ZAG,HR,Zágráb
+SPU,HR,Split
+DBV,HR,Dubrovnik
+LJU,SI,Ljubljana
+TIA,AL,Tirana
+SKP,MK,Szkopje
+TGD,ME,Podgorica
+SJJ,BA,Szarajevó
+KIV,MD,Chișinău
+CPH,DK,Koppenhága
+BLL,DK,Billund
+ARN,SE,Stockholm
+GOT,SE,Göteborg
+OSL,NO,Oslo
+BGO,NO,Bergen
+HEL,FI,Helsinki
+RIX,LV,Riga
+VNO,LT,Vilnius
+TLL,EE,Tallinn
+KEF,IS,Reykjavík
+IST,TR,Isztambul
+SAW,TR,Isztambul Sabiha
+AYT,TR,Antalya
+LCA,CY,Lárnaka
+TLV,IL,Tel-Aviv
+AMM,JO,Ammán
+CAI,EG,Kairó
+HRG,EG,Hurghada
+RAK,MA,Marrákes
+CMN,MA,Casablanca
+TNG,MA,Tanger
+AGA,MA,Agadir
+FEZ,MA,Fez
+RBA,MA,Rabat
+ALG,DZ,Algír
+ORN,DZ,Orán
+TUN,TN,Tunisz
+DSS,SN,Dakar
+LOS,NG,Lagos
+ACC,GH,Accra
+ABJ,CI,Abidjan
+JNB,ZA,Johannesburg
+SSG,GQ,Malabo
+SID,CV,Zöld-foki szk. (Sal)
+DXB,AE,Dubaj
+AUH,AE,Abu-Dzabi
+DOH,QA,Doha
+RUH,SA,Rijád
+JED,SA,Dzsidda
+DEL,IN,Delhi
+BOM,IN,Mumbai
+BKK,TH,Bangkok
+SIN,SG,Szingapúr
+HKG,HK,Hongkong
+PEK,CN,Peking
+PVG,CN,Sanghaj
+NRT,JP,Tokió Narita
+HND,JP,Tokió Haneda
+ICN,KR,Szöul
+JFK,US,New York JFK
+EWR,US,New York Newark
+BOS,US,Boston
+IAD,US,Washington
+MIA,US,Miami
+FLL,US,Fort Lauderdale
+MCO,US,Orlando
+ATL,US,Atlanta
+ORD,US,Chicago
+DFW,US,Dallas
+IAH,US,Houston
+LAX,US,Los Angeles
+SFO,US,San Francisco
+YYZ,CA,Toronto
+YUL,CA,Montréal
+MEX,MX,Mexikóváros
+CUN,MX,Cancún
+HAV,CU,Havanna
+VRA,CU,Varadero
+SDQ,DO,Santo Domingo
+PUJ,DO,Punta Cana
+SJU,PR,San Juan
+PTY,PA,Panamaváros
+SJO,CR,San José (Costa Rica)
+SAL,SV,San Salvador
+GUA,GT,Guatemalaváros
+BOG,CO,Bogotá
+MDE,CO,Medellín
+CLO,CO,Cali
+CTG,CO,Cartagena
+CCS,VE,Caracas
+UIO,EC,Quito
+GYE,EC,Guayaquil
+LIM,PE,Lima
+LPB,BO,La Paz
+VVI,BO,Santa Cruz
+SCL,CL,Santiago de Chile
+EZE,AR,Buenos Aires
+MVD,UY,Montevideo
+ASU,PY,Asunción
+GRU,BR,São Paulo
+GIG,BR,Rio de Janeiro
+REC,BR,Recife
+SSA,BR,Salvador
+FOR,BR,Fortaleza
+XRY,ES,Jerez
+GRX,ES,Granada
+OVD,ES,Asturias
+SDR,ES,Santander
+VGO,ES,Vigo
+LEI,ES,Almería
+REU,ES,Reus
+GRO,ES,Girona
+LCG,ES,A Coruña
+RMU,ES,Murcia
+ZAZ,ES,Zaragoza
+VLL,ES,Valladolid
+VIT,ES,Vitoria
+PNA,ES,Pamplona
+EAS,ES,San Sebastián
+BJZ,ES,Badajoz
+SPC,ES,La Palma
+GMZ,ES,La Gomera
+VDE,ES,El Hierro
+LEN,ES,León
+MLN,ES,Melilla
+CDT,ES,Castellón

@@ -1,0 +1,1 @@
+"""Jegyvadász – error fare figyelő."""

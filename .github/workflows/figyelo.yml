@@ -1,0 +1,91 @@
+name: Jegyvadász
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # 15 percenként (a GitHub néha pár percet késik)
+  workflow_dispatch:         # kézi indítás: Actions fül → Run workflow
+
+permissions:
+  contents: write    # havi keep-alive commit
+  pages: write       # áttekintő oldal közzététele
+  id-token: write
+
+concurrency:
+  group: efw
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # írási kulcs csak a keep-alive lépésben
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e .
+
+      # Az összegyűjtött árak a GitHub cache-ben maradnak meg a futások között.
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: efw-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: efw-state-
+
+      - name: Run
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EFW_SITE_DIR: site
+        run: python -m efw.run
+
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: efw-state-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Configure Pages
+        continue-on-error: true   # ha a Pages nincs bekapcsolva, a riasztás ettől még megy
+        if: always() && hashFiles('site/index.html') != ''
+        uses: actions/configure-pages@v5
+
+      - name: Upload page
+        continue-on-error: true   # ha a Pages nincs bekapcsolva, a riasztás ettől még megy
+        if: always() && hashFiles('site/index.html') != ''
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publish page
+        continue-on-error: true   # ha a Pages nincs bekapcsolva, a riasztás ettől még megy
+        id: deploy
+        if: always() && hashFiles('site/index.html') != ''
+        uses: actions/deploy-pages@v4
+
+      # A GitHub 60 nap repó-aktivitás nélkül leállítja az időzítést: ha az utolsó commit 25 napnál régebbi,
+      # egy üres commit frissíti.
+      - name: Keep-alive
+        if: always() && github.event_name == 'schedule'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ "$age" -gt $((25 * 86400)) ]; then
+            git config user.name "efw-bot"
+            git config user.email "efw-bot@users.noreply.github.com"
+            git commit --allow-empty -m "keep-alive [skip ci]"
+            git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:${GITHUB_REF_NAME}
+          fi

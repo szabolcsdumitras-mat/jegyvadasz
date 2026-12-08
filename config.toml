@@ -1,0 +1,42 @@
+# Jegyvadász – beállítások
+# Bármelyik érték átírható; a következő óránkénti futástól érvényes.
+
+# Induló repterek prioritási sorrendben: Alicante, Valencia, Madrid
+origins = ["ALC", "VLC", "MAD"]
+db_path = "state/efw.sqlite"
+
+[files]
+destinations = "data/destinations.txt"      # nem használt (v2: minden nemzetközi cél számít)
+europe_countries = "data/europe_countries.txt"
+airports = "data/airports.csv"              # IATA-kód, ország, városnév
+
+[scope]
+near_months = 3            # a következő 3 hónap indulásait minden futásnál nézi
+total_months = 11          # a 4–11. hónapot óránként egyszer
+domestic_country = "ES"    # spanyol belföldi járatok kizárva
+
+[scope.MAD]
+min_duration_min = 300     # Madridból csak az 5 óránál hosszabb járatok
+longhaul_file = "data/mad_longhaul.txt"   # tartalék, ha az adatból hiányzik a repülési idő
+
+[thresholds]
+pct = 0.50                 # legalább ennyivel (50%) olcsóbb a szokásos árnál
+min_gap_europe_eur = 40    # Európán belül legalább ennyi € különbség
+min_gap_world_eur = 150    # Európán kívül legalább ennyi € különbség
+unverified_pct = 0.65      # ha elfogyott az ellenőrzési keret, csak ettől a különbségtől szól
+baseline_days = 60         # ennyi nap árai alapján számolja a szokásos árat
+min_observations = 10      # legalább ennyi ár kell egy útvonalhoz
+min_distinct_days = 5      # legalább ennyi különböző napról
+
+[serpapi]
+daily_budget = 8           # napi Google Flights-ellenőrzés (ingyenes csomag: 250/hó)
+premium_weekly = 10        # heti business/első osztályú mintavétel
+
+[alerts]
+dedupe_hours = 48          # ugyanarról az útvonalról ennyi órán belül nem szól újra...
+redrop_pct = 0.10          # ...hacsak nem lett még legalább 10%-kal olcsóbb
+max_pairs = 3              # egy üzenetben legfeljebb ennyi dátumpár
+
+[premium]
+# Madrid távolsági útvonalai, heti business osztályú mintavételhez
+routes = ["MAD-JFK", "MAD-MIA", "MAD-BOG", "MAD-MEX", "MAD-EZE", "MAD-GRU", "MAD-LIM", "MAD-DOH"]

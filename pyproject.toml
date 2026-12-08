@@ -1,0 +1,16 @@
+[project]
+name = "efw"
+version = "0.1.0"
+description = "Jegyvadász – error fare figyelő: közvetlen járatok hibás árainak riasztása spanyol repterekről"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["efw", "efw.sources"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
